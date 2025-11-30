@@ -1,10 +1,8 @@
-
 import type { Metadata } from "next";
 import { Manrope } from "next/font/google";
 import "./globals.css";
-import { Toaster } from "@/components/ui/sonner";
-import { ThemeProvider } from "@/components/themeprovider";
 import Footer from "@/components/Footer";
+import { ThemeProvider } from "@/components/themeprovider";
 
 const manrope = Manrope({ subsets: ["latin"] });
 
@@ -27,22 +25,11 @@ export const metadata: Metadata = {
   ],
 };
 
-export default function RootLayout({
-  children,
-}: Readonly<{
-  children: React.ReactNode;
-}>) {
+export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="en">
-      <body className={`${manrope.className}`}>
-        <ThemeProvider
-          attribute="class"
-          defaultTheme="system"
-          enableSystem
-          disableTransitionOnChange
-        >
-          <Toaster />
-
+      <body className={manrope.className}>
+        <ThemeProvider>
           {children}
           <Footer />
         </ThemeProvider>
